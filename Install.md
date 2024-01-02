@@ -1,4 +1,4 @@
-## Standard Installation
+# Standard Installation
 
 If you want to use VMOD as it is, we recommend using Anaconda or Miniconda to create an environment in which to install VMOD to prevent dependency conflicts.
 ```console
@@ -11,7 +11,7 @@ conda activate vmod
 pip install vmod-geodesy
 ```
 
-## Developer Installation
+# Developer Installation
 
 In case you want to modify VMOD to your needs, we recommend to clone the repository.
 
