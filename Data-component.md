@@ -1,6 +1,6 @@
 ## Declaring an object
 
-The first step to run an inversion with VMOD is to declare a Data object. Here we show an example on how to declare a GNSS object:
+The first step to run an inversion with VMOD is to declare a Data object. The user should load the locations of data points and the components for the data type. For example the class that represents the GNSS data type (Gnss) has methods to add the east (add_uxs), north (add_uys), and vertical (add_uzs) components. Here we show an example on how to declare a GNSS object:
 
 ```python
 obs=Gnss()
@@ -21,6 +21,15 @@ obs.add_uz(uzs)
 obs.add_errx(euxs)
 obs.add_erry(euys)
 obs.add_errz(euzs)
+```
+
+Alternatively, the user can declare the Gnss object and arrange the GNSS data in a csv file and import the information into the object.
+
+```python
+obs=Gnss()
+
+#Import csv into the observation object
+obs.importcsv('examples/gps/unimak_gnss_NOAM.txt')
 ```
 
 ## Create a new data type
