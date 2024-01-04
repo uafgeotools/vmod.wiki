@@ -1,0 +1,5 @@
+ * [VMOD](https://github.com/uafgeotools/vmod/wiki)
+ * [Installation](https://github.com/uafgeotools/vmod/wiki/Install)
+   * [Standard](https://github.com/uafgeotools/vmod/wiki/Install#standard-installation)
+   * [Developer](https://github.com/uafgeotools/vmod/wiki/Install#developer-installation)
+ * [Data component](https://github.com/uafgeotools/vmod/wiki/Data-types)
