@@ -7,6 +7,9 @@ The first step to run an inversion with VMOD is to declare a Data object. The us
 For example the class that represents the GNSS data type (*Gnss*) has methods to add the east (*add_uxs*), north (*add_uys*), and vertical (*add_uzs*) components. Here we show an example on how to declare a GNSS object:
 
 ```python
+from vmod.data import Gnss
+
+#Create Gnss object
 obs=Gnss()
 
 #Add the names of the stations
@@ -30,6 +33,9 @@ obs.add_errz(euzs)
 Alternatively, the user can declare the *Gnss* object and arrange the GNSS data in a csv file and import the information into the object.
 
 ```python
+from vmod.data import Gnss
+
+#Create Gnss object
 obs=Gnss()
 
 #Import csv into the observation object
@@ -43,16 +49,27 @@ The InSAR datasets can be import it into *Insar* objects. It is necessary to loa
 ```python
 from vmod.data import Insar
 
+#Create Insar object
 obs=Insar()
 
+#Add the x and y coordinates of the stations
 obs.add_xs(xs)
 obs.add_ys(ys)
 
+#Add azimuth and incidence angles.
 obs.add_vecs(azs,lks)
+
+#Add deformation dataset
 obs.add_los(los)
 ```
 
-VMOD has auxiliary libraries to downsample the InSAR datasets using a quadtree algorithm.
+VMOD has auxiliary libraries to downsample the InSAR datasets using a quadtree algorithm. The function *get_quadtree* expects a matrix with the LOS observations (*los*), the azimuth angle(s) (*az*), the incidence angle(s) (*inc*), an array that contains the extent of the image (*extent*), a variance threshold (*th*) and the name of the file (*name*) with the quadtree output.  
+
+```python
+from vmod import util
+
+util.quadtree_var(los,az,inc,extent,th,name)
+```
 
 ## Create a new data type
 
