@@ -38,17 +38,18 @@ obs.importcsv('examples/gps/unimak_gnss_NOAM.txt')
 
 ### InSAR
 
-The InSAR datasets can be import it into *Insar* objects. It is necessary to load the Line-Of-Sight observations, the azimuth and incidence angles.
+The InSAR datasets can be import it into *Insar* objects. It is necessary to load the Line-Of-Sight observations (*add_los*), the azimuth and incidence angles (*add_vecs*).
 
 ```python
 from vmod.data import Insar
 
 obs=Insar()
-obs.add_vecs(azs,lks)
+
 obs.add_xs(xs)
 obs.add_ys(ys)
+
+obs.add_vecs(azs,lks)
 obs.add_los(los)
-obs.add_ref(ref)
 ```
 
 VMOD has auxiliary libraries to downsample the InSAR datasets using a quadtree algorithm.
