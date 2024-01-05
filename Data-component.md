@@ -87,6 +87,13 @@ csvfile_ref='examples/insar/unimak_des_ref.csv'
 obs=Insar()
 obs.importcsv(csvfile_ref,ori=[-164.5,54.7])
 ```
+The first line of the text file should have the header with that has the location of the reference pixel, the dimensions of the interferogram, and the spatial extent. Then the following lines should be arrange as: longitude, latitude for the pixels, azimuth angle, incidence angle, LOS velocity and the uncertainty in the LOS observations.
+
+```console
+Reference (Lon,Lat): -164.3750557302111,54.52915370772697, Dimensions: 491,770, Extent: -164.96499666450117,-164.12175031191683,54.38552515474153,54.92376750745494
+-164.591 54.726 -11.058264 34.954952 -0.000517 0.000000270
+-164.922 54.593 -11.243279 33.936565 0.001856 0.000004178
+```
 
 
 ## Create a new data type
