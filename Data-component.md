@@ -41,6 +41,12 @@ obs=Gnss()
 #Import csv into the observation object
 obs.importcsv('examples/gps/unimak_gnss_NOAM.txt')
 ```
+The text file should be arrange in the following way
+
+| Left-aligned | Center-aligned | Right-aligned |
+| :---         |     :---:      |          ---: |
+| git status   | git status     | git status    |
+| git diff     | git diff       | git diff      | 
 
 ### InSAR
 
