@@ -42,7 +42,7 @@ obs=Gnss()
 obs.importcsv('examples/gps/unimak_gnss_NOAM.txt')
 ```
 
-The text file should be arrange in the following way
+The text file should be arrange in the following way: Station name, longitude, latitude, east velocity, north velocity, vertical velocity, uncertainty in east, uncertainty in north and uncertainty in vertical.
 
 ```console
 %Name Lon Lat ux uy uz eux euy euz
@@ -78,6 +78,16 @@ from vmod import util
 
 util.quadtree_var(los,az,inc,extent,th,name)
 ```
+
+Similarly, as with the *Gnss* objects the information for the *Insar* object can be import it from a text file.
+
+```python
+from vmod.data import Insar
+csvfile_ref='examples/insar/unimak_des_ref.csv'
+obs=Insar()
+obs.importcsv(csvfile_ref,ori=[-164.5,54.7])
+```
+
 
 ## Create a new data type
 
