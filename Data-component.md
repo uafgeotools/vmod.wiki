@@ -1,10 +1,10 @@
 ## Declaring an object
 
-The first step to run an inversion with VMOD is to declare a Data object. The user should load the locations of data points and the components for the data type. 
+The first step to run an inversion with VMOD is to declare a Data object. The user should load the locations of data points (*add_xs* and *add_ys*) and the components for the data type. 
 
 ### GNSS
 
-For example the class that represents the GNSS data type (Gnss) has methods to add the east (add_uxs), north (add_uys), and vertical (add_uzs) components. Here we show an example on how to declare a GNSS object:
+For example the class that represents the GNSS data type (*Gnss*) has methods to add the east (*add_uxs*), north (*add_uys*), and vertical (*add_uzs*) components. Here we show an example on how to declare a GNSS object:
 
 ```python
 obs=Gnss()
@@ -27,7 +27,7 @@ obs.add_erry(euys)
 obs.add_errz(euzs)
 ```
 
-Alternatively, the user can declare the Gnss object and arrange the GNSS data in a csv file and import the information into the object.
+Alternatively, the user can declare the *Gnss* object and arrange the GNSS data in a csv file and import the information into the object.
 
 ```python
 obs=Gnss()
@@ -35,6 +35,23 @@ obs=Gnss()
 #Import csv into the observation object
 obs.importcsv('examples/gps/unimak_gnss_NOAM.txt')
 ```
+
+### InSAR
+
+The InSAR datasets can be import it into *Insar* objects. It is necessary to load the Line-Of-Sight observations, the azimuth and incidence angles.
+
+```python
+from vmod.data import Insar
+
+obs=Insar()
+obs.add_vecs(azs,lks)
+obs.add_xs(xs)
+obs.add_ys(ys)
+obs.add_los(los)
+obs.add_ref(ref)
+```
+
+VMOD has auxiliary libraries to downsample the InSAR datasets using a quadtree algorithm.
 
 ## Create a new data type
 
