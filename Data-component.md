@@ -95,7 +95,33 @@ Reference (Lon,Lat): -164.3750557302111,54.52915370772697, Dimensions: 491,770, 
 -164.922 54.593 -11.243279 33.936565 0.001856 0.000004178   275   306     0    48
 ```
 
-This is the output of the auxiliary libraries to downsample the interferogram. Additionally, VMOD has auxiliary functions to read and change the reference pixel of the interferogram. The expected input formats are h5 files from MintPy. You can explore these functions in the notebook for the [DVD exercise using the InSAR dataset](https://github.com/uafgeotools/vmod/blob/main/dvd_insar_low_off.ipynb)  
+This is the output of the auxiliary libraries to downsample the interferogram. Additionally, VMOD has auxiliary functions to read and change the reference pixel of the interferogram. The expected input formats are h5 files from MintPy. You can explore these functions in the notebook for the [DVD exercise using the InSAR dataset](https://github.com/uafgeotools/vmod/blob/main/dvd_insar_low_off.ipynb).
+
+### Tilt
+
+The Tilt datasets can be import it into *Tilt* objects in a similar way as the *Gnss* objects. It is necessary to load the names of the stations, the locations (longitudes and latitudes, *add_lls*), the tilt displacements in the east (*add_dx*), tilt displacements in the north (*add_dy*) and the uncertainties for the observations (*add_err*).
+
+```python
+from vmod.data import Tilt
+
+names=np.array(['AV36','AV37','AV39'])
+lons=np.array([-164.1268,-163.9972,-163.9985])
+lats=np.array([54.7718,54.7094,54.8113])
+
+dxs=np.array([0.0000,0.3368*1e-6,0.2976*1e-6])
+dys=np.array([0.0000,1.0366*1e-6,-1.0382*1e-6])
+
+errx=np.array([5e-7]*3)
+erry=np.array([5e-7]*3)
+
+tilt=Tilt()
+
+tilt.add_names(names)
+tilt.add_lls(lons,lats,ori=[-163.970,54.756])
+tilt.add_dx(dxs)
+tilt.add_dy(dys)
+tilt.add_err(errx,erry)
+```
 
 ## Create a new data type
 
