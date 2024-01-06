@@ -145,7 +145,19 @@ obs.add_deltas(delta)
 
 ### Levelling
 
-The level measurements can be load into *Level* objects. In this case the user should add the locations for the data points (*add_xs* and *add_ys*) the vertical changes (*add_data*) and the uncertainties in the observations (*add_err*)
+The level measurements can be load into *Level* objects. In this case the user should add the locations for the data points (*add_xs* and *add_ys*) the vertical changes (*add_data*) and the uncertainties in the observations (*add_err*).
+
+```python
+from vmod.data import Level
+ 
+lvl=Level()
+
+lvl.add_xs(xs)
+lvl.add_ys(ys)
+lvl.add_ts(ts)
+
+lvl.add_data(delta)
+```
 
 ## Create a new data type
 
