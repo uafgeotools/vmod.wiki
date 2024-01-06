@@ -2,7 +2,7 @@
 
 The first step to run an inversion with VMOD is to declare a *Data* object. These objects should have as attributes the locations of the stations (*xs* and *ys*), an array that contains all the components for the data type (*comps*) and the uncertainties associated with each observation (*err*).  
 
-<img src="https://github.com/uafgeotools/vmod/assets/16811978/6dab6413-069f-4f6e-97ba-40db8bcb3cc4" width="400">
+<img src="https://github.com/uafgeotools/vmod/assets/16811978/6dab6413-069f-4f6e-97ba-40db8bcb3cc4" width="300">
 
 ![image](https://github.com/uafgeotools/vmod/assets/16811978/6dab6413-069f-4f6e-97ba-40db8bcb3cc4 | width=50)
 
