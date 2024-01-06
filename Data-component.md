@@ -178,22 +178,6 @@ obs.add_dataset(obsin,wt=1.0)
 obs.add_dataset(obsg,wt=3.0)
 ```
 
-### Generic data type
-
-All the data objects have locations, components and errors on each component. Therefore a user can define an generic object with the *Data* object and add each attribute individually and the name for the component.
-
-```python
-from vmod.data import Data
- 
-dat=Data()
-
-dat.add_xs(xs)
-dat.add_ys(ys)
-
-dat.add_comp(delta,'delta')
-```
-
-
 ## Create a new data type
 
 **Users wishing to include a new datatype should clone the source repository and create a new file in the data folder.** This file should contain a new class that inherit from the 'Data' class and that has the functions to initialize the attributes, adding the components belonging to the datatype and a function to derive the components from 3d displacements. For example, in the Insar class we defined the following functions:
