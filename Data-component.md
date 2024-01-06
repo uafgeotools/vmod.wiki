@@ -206,6 +206,6 @@ class Insar(Data):
         ux,uy,uz=func(self.xs,self.ys)
         assert isinstance(self.inc,(list,np.ndarray)) and isinstance(self.az,(list,np.ndarray)), 'The look angles have not been defined'
         los=ux*np.sin(self.inc)*np.cos(self.az)-uy*np.sin(self.inc)*np.sin(self.az)-uz*np.cos(self.inc)
-        los_ref=self.reference_dataset(los,unravel)
+        los_ref=self.reference_dataset(los)
         return (-los_ref,)
 ```
