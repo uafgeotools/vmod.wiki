@@ -1,6 +1,6 @@
 ## Declaring an object
 
-The first step to run an inversion with VMOD is to declare a *Data* object. These objects should have as attributes the locations of the stations (*xs* and *ys*), an array that contains all the components for the data type (*comps*) and the uncertainties associated with each observation (*err*).  
+The first step to run an inversion with VMOD is to declare a *Data* object. These objects should have as attributes the locations of the stations (attributes *xs* and *ys*), an array that contains all the components for the data type (attribute *comps*) and the uncertainties associated with each observation (attribute *err*). If the dataset has time-dependent observations the user can store the time information (attribute *ts*) 
 
 <img src="https://github.com/uafgeotools/vmod/assets/16811978/767e8e6a-26cc-4f84-94b2-59de9cb6393f" width="600">
 
