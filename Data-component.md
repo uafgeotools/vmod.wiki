@@ -123,6 +123,30 @@ tilt.add_dy(dys)
 tilt.add_err(errx,erry)
 ```
 
+### Electronic Distance Meter
+
+The EDM observations can be represented with an *Edm* object. Here the user has to upload the locations for the origins (*add_xorigins*, *add_yorigins*, *add_zorigins*), the locations for the ends (*add_xends*, *add_yends*, *add_zends*) of the lines and the change in the distances.
+
+```python
+from vmod.data import Edm
+
+obs = Edm()
+
+obs.add_xorigins(xorig)
+obs.add_yorigins(yorig)
+obs.add_zorigins(zorig)
+
+obs.add_xends(xtail)
+obs.add_yends(ytail)
+obs.add_zends(ztail)
+
+obs.add_deltas(delta)
+```
+
+### Levelling
+
+The level measurements can be load into *Level* objects. In this case the user should add the locations for the data points (*add_xs* and *add_ys*) the vertical changes (*add_data*) and the uncertainties in the observations (*add_err*)
+
 ## Create a new data type
 
 **Users wishing to include a new datatype should clone the source repository and create a new file in the data folder.** This file should contain a new class that inherit from the 'Data' class and that has the functions to initialize the attributes, adding the components belonging to the datatype and a function to derive the components from 3d displacements. For example, in the Insar class we defined the following functions:
