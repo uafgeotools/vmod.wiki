@@ -176,7 +176,7 @@ obs.add_dataset(obsg,wt=3.0)
 
 ### Generic data type
 
-All the data objects have locations, components and errors on each component. Therefore a user can define an generic object with the *Data* object and add each attribute individually.
+All the data objects have locations, components and errors on each component. Therefore a user can define an generic object with the *Data* object and add each attribute individually and the name for the component.
 
 ```python
 from vmod.data import Data
@@ -186,7 +186,7 @@ dat=Data()
 dat.add_xs(xs)
 dat.add_ys(ys)
 
-dat.add_comp(delta)
+dat.add_comp(delta,'delta')
 ```
 
 
