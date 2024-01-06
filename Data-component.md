@@ -4,9 +4,7 @@ The first step to run an inversion with VMOD is to declare a *Data* object. Thes
 
 <img src="https://github.com/uafgeotools/vmod/assets/16811978/6dab6413-069f-4f6e-97ba-40db8bcb3cc4" width="300">
 
-![image](https://github.com/uafgeotools/vmod/assets/16811978/6dab6413-069f-4f6e-97ba-40db8bcb3cc4 | width=50)
-
-The user can load the locations of data points in meters (*add_xs* and *add_ys*) or load the locations in lat/lon (*add_lls*) and VMOD will perform a UTM transformation to get the locations in meters, the user also has to load the components for the data type. 
+The user can load the locations of data points in meters (*add_xs* and *add_ys*) or load the locations in lat/lon coordinates (*add_lls*) and VMOD will perform a UTM transformation to get the locations in meters, the user also has to load the components for the data type. 
 
 ### GNSS
 
