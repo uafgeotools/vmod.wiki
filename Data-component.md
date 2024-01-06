@@ -185,9 +185,27 @@ obs.add_dataset(obsg,wt=3.0)
 ```python
 class Insar(Data):
     def __init__():
-        ...
+        self.az=None
+        self.inc=None
+        self.los=None
+        super().__init__()
+
+    def add_az(self, los):
+        self.assert_size(az,'az')
+        self.az=az
+    
+    def add_inc(self,inc):
+        self.assert_size(inc,'inc')
+        self.inc=inc
+
     def add_los(self, los):
-        ...
+        self.add_comp(los,'los')
+        self.los=los
+
     def from_model3d(self, func):
-        ...
+        ux,uy,uz=func(self.xs,self.ys)
+        assert isinstance(self.inc,(list,np.ndarray)) and isinstance(self.az,(list,np.ndarray)), 'The look angles have not been defined'
+        los=ux*np.sin(self.inc)*np.cos(self.az)-uy*np.sin(self.inc)*np.sin(self.az)-uz*np.cos(self.inc)
+        los_ref=self.reference_dataset(los,unravel)
+        return (-los_ref,)
 ```
