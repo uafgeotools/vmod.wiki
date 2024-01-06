@@ -159,6 +159,21 @@ lvl.add_ts(ts)
 lvl.add_data(delta)
 ```
 
+### Joint
+
+Multiple dataset can be added to one *Data* object into a *Joint* object with the method (*add_dataset*). The user should defined the relative weights for each of the datasets.
+
+```python
+from vmod.data import Joint
+
+#Creating observation object in 
+#this case a Joint dataset
+obs=Joint()
+
+obs.add_dataset(obsin,wt=1.0)
+obs.add_dataset(obsg,wt=3.0)
+```
+
 ## Create a new data type
 
 **Users wishing to include a new datatype should clone the source repository and create a new file in the data folder.** This file should contain a new class that inherit from the 'Data' class and that has the functions to initialize the attributes, adding the components belonging to the datatype and a function to derive the components from 3d displacements. For example, in the Insar class we defined the following functions:
