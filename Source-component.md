@@ -11,3 +11,5 @@ To declare a *Source* object the user should give an initial guess for the param
 VMOD implements the point source model from Mogi (1958). The parameters for this model are the location, depth and change of volume.
 
 <img src="https://github.com/uafgeotools/vmod/assets/16811978/1be8cf6d-3d30-4569-8881-9ebc96d61efa" width="600">
+
+mct = Mctigue(obs)
