@@ -37,3 +37,19 @@ mct = Mctigue(obs)
 mct.set_x0([0,0,4e3,1e3,1e6])
 mct.set_bounds(low_bounds=[-2e3,-2e3,0,0,-1e6], high_bounds=[2e3,2e3,4e3,3e3,1e6])
 ```
+
+### Fialko model
+
+VMOD includes a penny shaped crack model from the Fialko (2001) implementation. The parameters for this model are the location, depth, radius and pressure.
+
+<img src="https://github.com/uafgeotools/vmod/assets/16811978/1aa84146-dafa-49de-a26f-9ce98e2663d3" width="600">
+
+```python
+from source import Penny
+
+pen = Penny(obs)
+
+# The order of the parameters are xcen, ycen, depth, radius and change of volume
+pen.set_x0([0,0,4e3,1e3,0.1])
+pen.set_bounds(low_bounds=[-2e3,-2e3,0,0,0], high_bounds=[2e3,2e3,4e3,3e3,1])
+```
