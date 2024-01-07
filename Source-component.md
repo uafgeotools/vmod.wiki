@@ -21,3 +21,19 @@ mog = Mogi(obs)
 mog.set_x0([0,0,4e3,1e6])
 mog.set_bounds(low_bounds=[-2e3,-2e3,0,-1e6], high_bounds=[2e3,2e3,4e3,1e6])
 ```
+
+### McTigue model
+
+VMOD includes a spherical model from the McTigue (1989) implementation. The parameters for this model are the location, depth, radius and change of volume.
+
+<img src="https://github.com/uafgeotools/vmod/assets/16811978/d6700810-648c-462c-a090-57ee4d569c83" width="600">
+
+```python
+from source import Mctigue
+
+mct = Mctigue(obs)
+
+# The order of the parameters are xcen, ycen, depth, radius and change of volume
+mct.set_x0([0,0,4e3,1e3,1e6])
+mct.set_bounds(low_bounds=[-2e3,-2e3,0,0,-1e6], high_bounds=[2e3,2e3,4e3,3e3,1e6])
+```
