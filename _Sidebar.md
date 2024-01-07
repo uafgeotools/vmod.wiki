@@ -6,3 +6,4 @@
    * [Declaring an object](https://github.com/uafgeotools/vmod/wiki/Data-component#declaring-an-object)
    * [Creating a new data type](https://github.com/uafgeotools/vmod/wiki/Data-component#create-a-new-data-type)
  * [Source component](https://github.com/uafgeotools/vmod/wiki/Source-component)
+   * [Declaring an object](https://github.com/uafgeotools/vmod/wiki/Source-component#declaring-an-object)
