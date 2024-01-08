@@ -53,3 +53,19 @@ pen = Penny(obs)
 pen.set_x0([0,0,4e3,1e3,0.1])
 pen.set_bounds(low_bounds=[-2e3,-2e3,0,0,0], high_bounds=[2e3,2e3,4e3,3e3,1])
 ```
+
+### Nishimura Model
+
+VMOD has an implementation for a pressurized open conduit. The parameters for this model are the location, depth, radius and length of a conduit and pressure of the conduit.
+
+<img src="https://github.com/uafgeotools/vmod/assets/16811978/ba8f88be-997b-403f-9bb3-1eb02c5167e6" width="600">
+
+```python
+from source import Nish
+
+nish = Nish(obs)
+
+# The order of the parameters are xcen, ycen, depth, radius, length and pressure
+nish.set_x0([0,0,2e3,90,3.9e3,-1e8])
+nish.set_bounds(low_bounds=[-1e3,-1e3,5e2,1,1,-1e9], high_bounds=[1e3,1e3,7e3,1e3,5e3,1e9])
+```
