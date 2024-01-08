@@ -69,3 +69,7 @@ nish = Nish(obs)
 nish.set_x0([0,0,2e3,90,3.9e3,-1e8])
 nish.set_bounds(low_bounds=[-1e3,-1e3,5e2,1,1,-1e9], high_bounds=[1e3,1e3,7e3,1e3,5e3,1e9])
 ```
+
+### Bonafede Model
+
+VMOD has an implementation for a pressurized sphere within a viscoelastic medium. The parameters for this model are the location, depth, radius, of the sphere, pressure and a relaxation time.
