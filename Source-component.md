@@ -42,7 +42,7 @@ mct.set_bounds(low_bounds=[-2e3,-2e3,0,0,-1e6], high_bounds=[2e3,2e3,4e3,3e3,1e6
 
 VMOD includes planar dislocation that can represent sill/dikes or faults. If it is a tensile dislocation the parameters for this model are the location and depth of the center, length, width, opening, strike and dip angles in degrees. Otherwise the parameters are the location and depth of the center, length, width, slip, strike, dip and rake angles in degrees.
 
-<img src="https://github.com/uafgeotools/vmod/assets/16811978/56294077-1849-466c-9f25-4356b948e95b" width="600">
+<img src="https://github.com/uafgeotools/vmod/assets/16811978/3214dc63-c5e3-4b25-a3c4-389094486c57" width="600">
 
 ```python
 from source import Okada
