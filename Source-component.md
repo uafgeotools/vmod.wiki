@@ -78,5 +78,6 @@ nish.set_bounds(low_bounds=[-1e3,-1e3,5e2,1,1,-1e9], high_bounds=[1e3,1e3,7e3,1e
 
 VMOD has an implementation for a pressurized sphere within a viscoelastic medium. The parameters for this model are the location, depth, radius, of the sphere, pressure and a relaxation time. **The deformation in the first time step is the deformation by the Mogi model. Therefore if the data does not have time steps the model would give the deformation of the Mogi model**
 
-<img src="https://github.com/uafgeotools/vmod/assets/16811978/847bd480-9e6b-4fee-b79c-54176f3d4890" width="600">
+<img src="https://github.com/uafgeotools/vmod/assets/16811978/dcbd6521-b451-4f38-b521-d466dad78e69" width="600">
 
+### 
