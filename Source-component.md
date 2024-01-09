@@ -103,10 +103,22 @@ vsphere = Vsphere(obs)
 
 # The order of the parameters are xcen, ycen, depth, radius, pressure and relaxation time
 vsphere.set_x0([0,0,4e3,1e3,-1e6,5e5])
-vsphere.set_bounds(low_bounds=[-10e3,-10e3,2e3,5e2,-1e9,1e4], high_bounds=[10e3,10e3,7e3,4e3,5e3,1e7])
+vsphere.set_bounds(low_bounds=[-10e3,-10e3,2e3,5e2,-1e9,1e4], high_bounds=[10e3,10e3,7e3,4e3,1e9,1e7])
 ```
 
 #### Segall Model 
 
 VMOD has an implementation for a pressurized sphere within a viscoelastic shell. The parameters for this model are the location, depth, radius, of the sphere, pressure and a relaxation time. **The deformation in the first time step is the deformation by the Mogi model. Therefore if the data does not have time steps the model would give the deformation of the Mogi model**
+
+<img src="https://github.com/uafgeotools/vmod/assets/16811978/687ce069-d949-4603-8754-f0cb738b93a5" width="600">
+
+```python
+from source import Vshell
+
+vshell = Vshell(obs)
+
+# The order of the parameters are xcen, ycen, depth, radius1, radius2, pressure and relaxation time
+vshell.set_x0([0,0,4e3,1e3,2e3,5e6,5e5])
+vshell.set_bounds(low_bounds=[-10e3,-10e3,2e3,5e2,5e2,1e6,1e4], high_bounds=[10e3,10e3,7e3,3e3,3e3,1e7,1e6])
+```
 
