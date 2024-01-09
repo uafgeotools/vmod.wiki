@@ -6,7 +6,7 @@ The second step is to declare a *Source* object. This object has as attributes a
 
 To declare a *Source* object the user should give an initial guess (*set_x0*) for the parameters and the bounds for these (*set_bounds*). 
 
-### Mogi model
+#### Mogi model
 
 VMOD implements the point source model from Mogi (1958). The parameters for this model are the location, depth and change of volume.
 
