@@ -6,6 +6,8 @@ The second step is to declare a *Source* object. This object has as attributes a
 
 To declare a *Source* object the user should give an initial guess (*set_x0*) for the parameters and the bounds for these (*set_bounds*). 
 
+### Elastic models
+
 #### Mogi model
 
 VMOD implements the point source model from Mogi (1958). The parameters for this model are the location, depth and change of volume.
@@ -22,7 +24,7 @@ mog.set_x0([0,0,4e3,1e6])
 mog.set_bounds(low_bounds=[-2e3,-2e3,0,-1e6], high_bounds=[2e3,2e3,4e3,1e6])
 ```
 
-### McTigue model
+#### McTigue model
 
 VMOD includes a spherical model from the McTigue (1989) implementation. The parameters for this model are the location, depth, radius and change of volume.
 
@@ -38,7 +40,7 @@ mct.set_x0([0,0,4e3,1e3,1e6])
 mct.set_bounds(low_bounds=[-2e3,-2e3,0,0,-1e6], high_bounds=[2e3,2e3,4e3,3e3,1e6])
 ```
 
-### Okada model
+#### Okada model
 
 VMOD includes planar dislocation that can represent sill/dikes or faults. If it is a tensile dislocation the parameters for this model are the location and depth of the center, length, width, opening, strike and dip angles in degrees. Otherwise the parameters are the location and depth of the center, length, width, slip, strike, dip and rake angles in degrees.
 
@@ -54,7 +56,7 @@ ok.set_x0([8e3,-4e3,7e3,9e3,5e2,-0.3,50,1])
 ok.set_bounds(low_bounds = [-20e3,-20e3,1e3,1e1,1e1,-100,1,1], high_bounds = [20e3,20e3,15e3,3e4,3e4,1,359,89])
 ```
 
-### Fialko model
+#### Fialko model
 
 VMOD includes a penny shaped crack model from the Fialko (2001) implementation. The parameters for this model are the location, depth, radius and pressure.
 
@@ -70,7 +72,7 @@ pen.set_x0([0,0,4e3,1e3,0.1])
 pen.set_bounds(low_bounds=[-2e3,-2e3,0,0,0], high_bounds=[2e3,2e3,4e3,3e3,1])
 ```
 
-### Nishimura Model
+#### Nishimura Model
 
 VMOD has an implementation for a pressurized open conduit. The parameters for this model are the location, depth, radius and length of a conduit and pressure of the conduit.
 
@@ -86,10 +88,25 @@ nish.set_x0([0,0,2e3,90,3.9e3,-1e8])
 nish.set_bounds(low_bounds=[-1e3,-1e3,5e2,1,1,-1e9], high_bounds=[1e3,1e3,7e3,1e3,5e3,1e9])
 ```
 
-### Bonafede Model
+### Viscoelastic models
+
+#### Bonafede Model
 
 VMOD has an implementation for a pressurized sphere within a viscoelastic medium. The parameters for this model are the location, depth, radius, of the sphere, pressure and a relaxation time. **The deformation in the first time step is the deformation by the Mogi model. Therefore if the data does not have time steps the model would give the deformation of the Mogi model**
 
 <img src="https://github.com/uafgeotools/vmod/assets/16811978/dcbd6521-b451-4f38-b521-d466dad78e69" width="600">
 
-### 
+```python
+from source import Vsphere
+
+vsphere = Vsphere(obs)
+
+# The order of the parameters are xcen, ycen, depth, radius, pressure and relaxation time
+vsphere.set_x0([0,0,4e3,1e3,-1e6,5e5])
+vsphere.set_bounds(low_bounds=[-10e3,-10e3,2e3,5e2,-1e9,1e4], high_bounds=[10e3,10e3,7e3,4e3,5e3,1e7])
+```
+
+#### Segall Model 
+
+VMOD has an implementation for a pressurized sphere within a viscoelastic shell. The parameters for this model are the location, depth, radius, of the sphere, pressure and a relaxation time. **The deformation in the first time step is the deformation by the Mogi model. Therefore if the data does not have time steps the model would give the deformation of the Mogi model**
+
