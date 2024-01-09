@@ -58,7 +58,7 @@ ok.set_bounds(low_bounds = [-20e3,-20e3,1e3,1e1,1e1,-100,1,1], high_bounds = [20
 
 VMOD includes a penny shaped crack model from the Fialko (2001) implementation. The parameters for this model are the location, depth, radius and pressure.
 
-<img src="https://github.com/uafgeotools/vmod/assets/16811978/1aa84146-dafa-49de-a26f-9ce98e2663d3" width="600">
+<img src="https://github.com/uafgeotools/vmod/assets/16811978/d648e3d2-4117-4296-bb07-3c0a5619599b" width="600">
 
 ```python
 from source import Penny
