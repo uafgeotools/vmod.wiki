@@ -38,6 +38,10 @@ mct.set_x0([0,0,4e3,1e3,1e6])
 mct.set_bounds(low_bounds=[-2e3,-2e3,0,0,-1e6], high_bounds=[2e3,2e3,4e3,3e3,1e6])
 ```
 
+### Okada model
+
+
+
 ### Fialko model
 
 VMOD includes a penny shaped crack model from the Fialko (2001) implementation. The parameters for this model are the location, depth, radius and pressure.
@@ -72,7 +76,7 @@ nish.set_bounds(low_bounds=[-1e3,-1e3,5e2,1,1,-1e9], high_bounds=[1e3,1e3,7e3,1e
 
 ### Bonafede Model
 
-VMOD has an implementation for a pressurized sphere within a viscoelastic medium. The parameters for this model are the location, depth, radius, of the sphere, pressure and a relaxation time.
+VMOD has an implementation for a pressurized sphere within a viscoelastic medium. The parameters for this model are the location, depth, radius, of the sphere, pressure and a relaxation time. **The deformation in the first time step is the deformation by the Mogi model. Therefore if the data does not have time steps the model would give the deformation of the Mogi model**
 
 <img src="https://github.com/uafgeotools/vmod/assets/16811978/847bd480-9e6b-4fee-b79c-54176f3d4890" width="600">
 
