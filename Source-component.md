@@ -40,7 +40,19 @@ mct.set_bounds(low_bounds=[-2e3,-2e3,0,0,-1e6], high_bounds=[2e3,2e3,4e3,3e3,1e6
 
 ### Okada model
 
+VMOD includes planar dislocation that can represent sill/dikes or faults. If it is a tensile dislocation the parameters for this model are the location and depth of the center, length, width, opening, strike and dip angles in degrees. Otherwise the parameters are the location and depth of the center, length, width, slip, strike, dip and rake angles in degrees.
 
+<img src="https://github.com/uafgeotools/vmod/assets/16811978/56294077-1849-466c-9f25-4356b948e95b" width="600">
+
+```python
+from source import Okada
+
+ok = Okada(obs)
+
+# The order of the parameters are xcen, ycen, depth of the center, length, width, opening, strike and dip angles in degrees
+ok.set_x0([8e3,-4e3,7e3,9e3,5e2,-0.3,50,1])
+ok.set_bounds(low_bounds = [-20e3,-20e3,1e3,1e1,1e1,-100,1,1], high_bounds = [20e3,20e3,15e3,3e4,3e4,1,359,89])
+```
 
 ### Fialko model
 
