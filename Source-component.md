@@ -88,6 +88,22 @@ nish.set_x0([0,0,2e3,90,3.9e3,-1e8])
 nish.set_bounds(low_bounds=[-1e3,-1e3,5e2,1,1,-1e9], high_bounds=[1e3,1e3,7e3,1e3,5e3,1e9])
 ```
 
+#### Yang Model
+
+VMOD has an implementation for a pressurized prolate spheroid. The parameters for this model are the location, depth, semimajor axis, semiminor axis, pressure, strike and dip angles in degrees. 
+
+<img src="https://github.com/uafgeotools/vmod/assets/16811978/c8d926f6-1cd6-407e-93f8-2c368cae9c6e" width="600">
+
+```python
+from source import Yang
+
+yg = Yang(obs)
+
+# The order of the parameters are xcen, ycen, depth, semimajor axis, semiminor axis, pressure, strike and dip angles in degrees
+yg.set_x0([[8e3,-4e3,5e3,-2e5,5e3,1e3,1,1])
+yg.set_bounds([-10e3,-10e3,1e3,-1e9,1e3,1e3,0.1,0.1], high_bounds = [20e3,20e3,15e3,1e9,7e3,7e3,359,89])
+```
+
 ### Viscoelastic models
 
 #### Bonafede Model
