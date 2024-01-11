@@ -171,7 +171,7 @@ reg.set_bounds(low_bound = -20, high_bound = 20)
 
 VMOD implements a discretized distribution of dislocations to represent a ring fault. The parameters for this model are location, depth, slip, opening, semimajor axis, semiminor axis width and strike.
 
-<img src="https://github.com/uafgeotools/vmod/assets/16811978/d2e8cd52-513c-4523-8b33-b886de2816e8" width="600">
+<img src="https://github.com/uafgeotools/vmod/assets/16811978/f7d79341-f88d-4aad-be50-b6d91ee05018" width="600">
 
 ```python
 from source import RFault
