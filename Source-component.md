@@ -184,3 +184,28 @@ rf.set_bounds(low_bounds = [-3e4,-3e4,1e3,-5.0,-5,1e3,1e3,5e2,0.0], high_bounds 
 
 ## Create a new Model
 
+**Users wishing to include a new model should clone the source repository and create a new file in the source folder.** This file should contain a new class that inherit from the 'Source' class and that has a function returning the names of the parameters in your model and a function that gives the implementation of your model and return the 3d displacement. If you want to use this model with data that has a temporal dependency you should include the function 'model_t' that implements a time-dependant model. As an option you can include additional functions that return tilt displacements with the function 'model_tilt' or if it has a temporal dependency 'model_tilt_t'. For example, here we show the required functions in our Mogi model:
+
+```python
+class Mogi(Source):
+    def set_parnames(self):
+        self.parameters=("xcen","ycen","depth","dV")
+
+    def model(self,x,y, xcen, ycen, d, dV, nu=0.25):
+        # Center coordinate grid on point source
+        x = x - xcen
+        y = y - ycen
+
+        # Convert to surface cylindrical coordinates
+        th, rho = util.cart2pol(x,y) # surface angle and radial distance
+        R = np.sqrt(d**2+rho**2)     # radial distance from source
+
+        # Mogi displacement calculation
+        C = ((1-nu) / np.pi) * dV
+        ur = C * rho / R**3    # horizontal displacement, m
+        uz = C * d / R**3      # vertical displacement, m
+
+        ux, uy = util.pol2cart(th, ur)
+        
+        return ux, uy, uz #returns tuple
+```
