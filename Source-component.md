@@ -150,3 +150,12 @@ well=Wellsite(lvl)
 well.set_x0([0,0,1000,70,60,6e-3,7])
 well.set_bounds(low_bounds=[-10e3,-10e3,1,1,1,1e-4,1],high_bounds=[10e3,10e3,1e3,5e2,1e2,0.1,1e2])
 ```
+
+### Discretized distributions
+
+#### Regularized dislocation
+
+VMOD implements planar discretized distributions of dislocations. The parameters for this model are the openings or slips distributions in the patches.
+
+<img src="https://github.com/uafgeotools/vmod/assets/16811978/5292376a-f0be-4cf8-b32c-04a9756c0763" width="600">
+
