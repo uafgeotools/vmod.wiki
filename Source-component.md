@@ -166,3 +166,18 @@ reg = Regsill(obs,typ='open',ln=5,wn=5,length=16000,width=12000,depth=5000,lamb=
 reg.set_x0(-20.0)
 reg.set_bounds(low_bound = -20, high_bound = 20)
 ```
+
+#### Ring Fault
+
+VMOD implements a discretized distribution of dislocations to represent a ring fault. The parameters for this model are location, depth, slip, opening, semimajor axis, semiminor axis width and strike.
+
+<img src="https://github.com/uafgeotools/vmod/assets/16811978/d2e8cd52-513c-4523-8b33-b886de2816e8" width="600">
+
+```python
+from source import RFault
+
+rf = RFault(obs)
+rf.set_x0([0.0,0.0,3e3,-2.0,3.0,4e3,4e3,1e3,0.0])
+#Bounds for parameters
+rf.set_bounds(low_bounds = [-3e4,-3e4,1e3,-5.0,-5,1e3,1e3,5e2,0.0], high_bounds = [3e4,3e4,10e3,5.0,5,1e4,1e4,5e3,360])
+```
