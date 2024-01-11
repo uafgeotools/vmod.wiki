@@ -181,3 +181,6 @@ rf.set_x0([0.0,0.0,3e3,-2.0,3.0,4e3,4e3,1e3,0.0])
 #Bounds for parameters
 rf.set_bounds(low_bounds = [-3e4,-3e4,1e3,-5.0,-5,1e3,1e3,5e2,0.0], high_bounds = [3e4,3e4,10e3,5.0,5,1e4,1e4,5e3,360])
 ```
+
+## Create a new Model
+
