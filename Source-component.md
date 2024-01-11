@@ -139,16 +139,14 @@ vshell.set_bounds(low_bounds=[-10e3,-10e3,2e3,5e2,5e2,1e6,1e4], high_bounds=[10e
 
 #### Wangen Model 
 
-VMOD implements the analytical solution for a pressurized well in a porelastic medium. The parameters for this model are the location, depth, radius, of the sphere, pressure and a relaxation time. **The deformation in the first time step is the deformation by the Mogi model. Therefore if the data does not have time steps the model would give the deformation of the Mogi model**
+VMOD implements the analytical solution for a pressurized well in a porelastic medium. The parameters for this model are the location, depth, width, overpressure and diffusivity. 
 
 <img src="https://github.com/uafgeotools/vmod/assets/16811978/f966b096-7906-4485-94d2-8ee412a12f58" width="600">
 
 ```python
 from source import Vshell
 
-vshell = Vshell(obs)
-
-# The order of the parameters are xcen, ycen, depth, radius1, radius2, pressure and relaxation time
-vshell.set_x0([0,0,4e3,1e3,2e3,5e6,5e5])
-vshell.set_bounds(low_bounds=[-10e3,-10e3,2e3,5e2,5e2,1e6,1e4], high_bounds=[10e3,10e3,7e3,3e3,3e3,1e7,1e6])
+well=Wellsite(lvl)
+well.set_x0([0,0,1000,70,60,6e-3,7])
+well.set_bounds(low_bounds=[-10e3,-10e3,1,1,1,1e-4,1],high_bounds=[10e3,10e3,1e3,5e2,1e2,0.1,1e2])
 ```
