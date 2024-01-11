@@ -159,3 +159,10 @@ VMOD implements planar discretized distributions of dislocations. The parameters
 
 <img src="https://github.com/uafgeotools/vmod/assets/16811978/5292376a-f0be-4cf8-b32c-04a9756c0763" width="600">
 
+```python
+from source import Regsill
+
+reg = Regsill(obs,typ='open',ln=5,wn=5,length=16000,width=12000,depth=5000,lamb=1e-9)
+reg.set_x0(-20.0)
+reg.set_bounds(low_bound = -20, high_bound = 20)
+```
