@@ -144,7 +144,7 @@ VMOD implements the analytical solution for a pressurized well in a porelastic m
 <img src="https://github.com/uafgeotools/vmod/assets/16811978/f966b096-7906-4485-94d2-8ee412a12f58" width="600">
 
 ```python
-from source import Vshell
+from source import Wellsite
 
 well=Wellsite(lvl)
 well.set_x0([0,0,1000,70,60,6e-3,7])
