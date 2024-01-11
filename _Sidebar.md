@@ -8,3 +8,4 @@
  * [Source component](https://github.com/uafgeotools/vmod/wiki/Source-component)
    * [Declaring an object](https://github.com/uafgeotools/vmod/wiki/Source-component#declaring-an-object)
    * [Create a new model](https://github.com/uafgeotools/vmod/wiki/Source-component#create-a-new-model)
+* [Inverse component](https://github.com/uafgeotools/vmod/wiki/Inverse-component)
