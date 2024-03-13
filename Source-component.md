@@ -155,14 +155,14 @@ well.set_bounds(low_bounds=[-10e3,-10e3,1,1,1,1e-4,1],high_bounds=[10e3,10e3,1e3
 
 #### Regularized dislocation
 
-VMOD implements planar discretized distributions of dislocations. The parameters for this model are the openings or slips distributions in the patches.
+VMOD implements planar discretized distributions of dislocations. The parameters for this model are the openings or slips distributions in the patches. The parameters 'ln' and 'wn' refer to the patches along width and length and lamb is the regularization constant to be used in the inversion.
 
 <img src="https://github.com/uafgeotools/vmod/assets/16811978/5292376a-f0be-4cf8-b32c-04a9756c0763" width="600">
 
 ```python
-from source import Regsill
+from source import Regdis
 
-reg = Regsill(obs,typ='open',ln=5,wn=5,length=16000,width=12000,depth=5000,lamb=1e-9)
+reg = Regdis(obs,typ='open',ln=5,wn=5,length=16000,width=12000,depth=5000,lamb=1e-9)
 reg.set_x0(-20.0)
 reg.set_bounds(low_bound = -20, high_bound = 20)
 ```
